@@ -1,35 +1,14 @@
-"""
-🟡 MEDIUM · Exercise S2: Marks table
-Task: three number inputs (Maths, Physics, Chemistry).
-      Show the AVERAGE with st.metric, and a BAR CHART of the marks.
-
-There is NO solution for this one: you write it. The starter code below already runs.
-Do the TODOs one at a time, and save + check the browser after each one.
-
-Run it (terminal in the practice/streamlit folder):
-    streamlit run s2_marks.py
-
-Stuck? Ask your AI tutor: "I'm on TODO 2 of practice S2. Give me one hint, not the answer."
-"""
 import streamlit as st
 
-st.title("📊 Marks Table")
+st.title("🔢 Counter")
 
-col1, col2, col3 = st.columns(3)
-maths = col1.number_input("Maths", min_value=0, max_value=100, value=80)
+if "count" not in st.session_state:      # only on the very first run
+    st.session_state.count = 0
 
-# TODO 1: make two more number inputs: physics in col2, chemistry in col3.
-#   Hint: copy the maths line above, then change the variable name, the column and the label.
+col1, col2 = st.columns(2)
+if col1.button("+1"):
+    st.session_state.count += 1
+if col2.button("Reset"):
+    st.session_state.count = 0
 
-# TODO 2: calculate the average of the three marks.
-#   Hint: add the three variables together, then divide by 3. Store it in a variable called average.
-
-# TODO 3: show the average with st.metric.
-#   Hint: st.metric("Average", ...). For 1 decimal place use the f-string f"{average:.1f}".
-
-# TODO 4: show a bar chart of the three marks.
-#   Hint: make a dictionary with two lists:
-#         data = {"Subject": ["Maths", "Physics", "Chemistry"], "Marks": [ ...your 3 variables... ]}
-#         then: st.bar_chart(data, x="Subject", y="Marks")
-
-# TODO 5 (extra): if the average is 75 or more, show st.success("🏆 Distinction!").
+st.metric("Count", st.session_state.count)
